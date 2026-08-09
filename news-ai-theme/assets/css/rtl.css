@@ -1,0 +1,259 @@
+/**
+ * RTL Specific Styles for News AI Pro Theme
+ */
+
+/* Base RTL */
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Header RTL */
+body.rtl .header-container {
+    direction: rtl;
+}
+
+body.rtl .main-navigation ul {
+    flex-direction: row-reverse;
+}
+
+body.rtl .site-title {
+    text-align: right;
+}
+
+body.rtl .site-description {
+    text-align: right;
+}
+
+/* Top Bar RTL */
+body.rtl .news-ai-top-bar {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .news-ai-top-bar-menu ul {
+    flex-direction: row-reverse;
+}
+
+body.rtl .news-ai-typewriter-wrapper {
+    flex-direction: row-reverse;
+}
+
+/* Hero Slider RTL */
+body.rtl .hero-slide-content {
+    text-align: right;
+}
+
+body.rtl .hero-category {
+    align-self: flex-start;
+}
+
+body.rtl .btn-hero:hover {
+    transform: translateX(10px);
+}
+
+body.rtl .slider-prev {
+    right: auto;
+    left: 30px;
+}
+
+body.rtl .slider-next {
+    left: auto;
+    right: 30px;
+}
+
+/* Featured Posts RTL */
+body.rtl .section-title::after {
+    left: auto;
+    transform: translateX(50%);
+}
+
+body.rtl .featured-category {
+    text-align: right;
+}
+
+/* Post Card RTL */
+body.rtl .post-card {
+    text-align: right;
+}
+
+body.rtl .category-badge {
+    right: auto;
+    left: 15px;
+}
+
+body.rtl .entry-meta {
+    flex-direction: row-reverse;
+}
+
+body.rtl .read-more .btn-read-more:hover {
+    transform: translateX(5px);
+}
+
+body.rtl .post-tags {
+    text-align: right;
+}
+
+/* Social Sharing RTL */
+body.rtl .news-ai-social-sharing {
+    text-align: right;
+}
+
+body.rtl .news-ai-social-buttons {
+    flex-direction: row-reverse;
+}
+
+body.rtl .news-ai-social-btn {
+    flex-direction: row-reverse;
+}
+
+/* Sidebar RTL */
+body.rtl .sidebar {
+    text-align: right;
+}
+
+body.rtl .widget-title::after {
+    right: auto;
+    left: 0;
+}
+
+body.rtl .widget_recent_entries img {
+    float: right;
+    margin-left: 15px;
+    margin-right: 0;
+}
+
+body.rtl .widget_search .search-form {
+    flex-direction: row-reverse;
+}
+
+/* Footer RTL */
+body.rtl .footer-widget-area .widget-title::after {
+    right: auto;
+    left: 0;
+}
+
+body.rtl .footer-copyright {
+    text-align: center;
+}
+
+body.rtl .footer-menu {
+    flex-direction: row-reverse;
+}
+
+/* Comments RTL */
+body.rtl .comments-area {
+    text-align: right;
+}
+
+body.rtl .comment-list {
+    padding-right: 0;
+}
+
+body.rtl .comment-avatar {
+    float: right;
+    margin-left: 15px;
+    margin-right: 0;
+}
+
+body.rtl .comment-content {
+    text-align: right;
+}
+
+body.rtl .comment-reply-link {
+    float: left;
+}
+
+/* Forms RTL */
+body.rtl input[type="text"],
+body.rtl input[type="email"],
+body.rtl input[type="search"],
+body.rtl input[type="password"],
+body.rtl input[type="url"],
+body.rtl textarea,
+body.rtl select {
+    text-align: right;
+    direction: rtl;
+}
+
+body.rtl .search-form {
+    flex-direction: row-reverse;
+}
+
+body.rtl .search-field {
+    text-align: right;
+}
+
+/* Pagination RTL */
+body.rtl .pagination {
+    flex-direction: row-reverse;
+}
+
+/* Buttons RTL */
+body.rtl .btn i,
+body.rtl button i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Typography RTL */
+body.rtl h1,
+body.rtl h2,
+body.rtl h3,
+body.rtl h4,
+body.rtl h5,
+body.rtl h6,
+body.rtl p {
+    text-align: right;
+}
+
+/* Lists RTL */
+body.rtl ul,
+body.rtl ol {
+    padding-right: 20px;
+    padding-left: 0;
+}
+
+body.rtl li {
+    text-align: right;
+}
+
+/* Grid Layouts RTL */
+body.rtl .posts-grid {
+    direction: rtl;
+}
+
+body.rtl .featured-posts-grid {
+    direction: rtl;
+}
+
+/* Animations RTL */
+body.rtl .animate__slideInRight {
+    animation-name: slideInLeft;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive RTL */
+@media (max-width: 768px) {
+    body.rtl .main-navigation ul {
+        flex-direction: column;
+    }
+    
+    body.rtl .header-container {
+        flex-direction: column;
+    }
+    
+    body.rtl .news-ai-top-bar-container {
+        flex-direction: column;
+    }
+}

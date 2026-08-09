@@ -1,0 +1,358 @@
+/**
+ * Custom CSS for News AI Pro Theme
+ * Users can add custom styles here via WordPress Customizer
+ */
+
+/* ===================================
+   Custom Color Overrides
+   =================================== */
+:root {
+    /* These can be overridden via WordPress Customizer */
+    --primary-color: #1e73be;
+    --secondary-color: #2c3e50;
+    --accent-color: #ff6b6b;
+}
+
+/* Apply custom colors */
+a,
+.btn,
+button,
+input[type="submit"] {
+    color: var(--primary-color);
+}
+
+.btn:hover,
+button:hover {
+    background: var(--accent-color);
+}
+
+/* ===================================
+   Custom Font Families
+   =================================== */
+body {
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, serif;
+}
+
+/* ===================================
+   Additional Animations
+   =================================== */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+.animate-bounce {
+    animation: bounce 2s infinite;
+}
+
+/* Loading Skeleton Animation */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+    border-radius: 8px;
+}
+
+/* ===================================
+   Hover Effects
+   =================================== */
+.post-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.post-card:hover {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Image Zoom Effect */
+.post-thumbnail img,
+.featured-thumbnail img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.post-card:hover .post-thumbnail img,
+.featured-post-card:hover .featured-thumbnail img {
+    transform: scale(1.1) rotate(1deg);
+}
+
+/* Button Ripple Effect */
+.btn,
+button,
+input[type="submit"] {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after,
+button::after,
+input[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after,
+button:active::after,
+input[type="submit"]:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ===================================
+   Scroll Animations
+   =================================== */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ===================================
+   Social Share Buttons Animation
+   =================================== */
+.news-ai-social-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.news-ai-social-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.news-ai-social-btn:hover::before {
+    left: 100%;
+}
+
+/* ===================================
+   Category Badge Animation
+   =================================== */
+.category-badge,
+.featured-category,
+.hero-category {
+    transition: all 0.3s ease;
+}
+
+.category-badge:hover,
+.featured-category:hover,
+.hero-category:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===================================
+   Typewriter Cursor Animation
+   =================================== */
+.typewriter-cursor {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ===================================
+   Reading Progress Bar
+   =================================== */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    z-index: 99999;
+    transition: width 0.1s ease;
+}
+
+/* ===================================
+   Back to Top Button
+   =================================== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+body.rtl .back-to-top {
+    right: auto;
+    left: 30px;
+}
+
+/* ===================================
+   Dark Mode Styles
+   =================================== */
+body.dark-mode {
+    --text-color: #e0e0e0;
+    --light-gray: #1a1a1a;
+    --border-color: #333333;
+    --white: #2d2d2d;
+}
+
+body.dark-mode .post-card,
+body.dark-mode .featured-post-card,
+body.dark-mode .sidebar,
+body.dark-mode .comments-area {
+    background: #2d2d2d;
+}
+
+body.dark-mode .site-header {
+    background: #1a1a1a !important;
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+@media print {
+    .news-ai-top-bar,
+    .site-header,
+    .sidebar,
+    .footer,
+    .social-sharing,
+    .comments-area {
+        display: none !important;
+    }
+    
+    body {
+        background: #fff;
+        color: #000;
+    }
+    
+    a {
+        text-decoration: underline;
+    }
+    
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}
+
+/* ===================================
+   High Contrast Mode
+   =================================== */
+body.high-contrast {
+    --primary-color: #0000ff;
+    --secondary-color: #000000;
+    --accent-color: #ff0000;
+    --text-color: #000000;
+    --light-gray: #ffffff;
+    --border-color: #000000;
+    --white: #ffffff;
+}
+
+/* ===================================
+   Accessibility Improvements
+   =================================== */
+:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.skip-link:focus {
+    outline: 3px solid var(--primary-color);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
